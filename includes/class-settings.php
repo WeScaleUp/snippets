@@ -38,7 +38,7 @@ class WSU_Settings {
                 } catch ( \Throwable $e ) {
                     // Snippet fout — log naar debug.log maar laat de site draaien
                     if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-                        error_log( '[WeScaleUp Manager] Snippet fout in "' . ( $snippet['name'] ?? $id ) . '": ' . $e->getMessage() );
+                        error_log( '[WeScaleUp® Plugin] Snippet fout in "' . ( $snippet['name'] ?? $id ) . '": ' . $e->getMessage() );
                     }
                 }
             }
@@ -52,7 +52,7 @@ class WSU_Settings {
                 eval( $code );
             } catch ( \Throwable $e ) {
                 if ( defined( 'WP_DEBUG_LOG' ) && WP_DEBUG_LOG ) {
-                    error_log( '[WeScaleUp Manager] Custom PHP fout: ' . $e->getMessage() );
+                    error_log( '[WeScaleUp® Plugin] Custom PHP fout: ' . $e->getMessage() );
                 }
             }
         }
@@ -82,17 +82,17 @@ class WSU_Settings {
     public function add_menu(): void {
         $svg = self::logo_svg( 'fill-rule:evenodd;clip-rule:evenodd;', 'currentColor' );
 
-        add_menu_page( 'WeScaleUp&#174; Manager', 'WeScaleUp<sup style="font-size:8px;">&#174;</sup>', 'manage_options', 'wescaleup-manager', [ $this, 'render_page' ], 'data:image/svg+xml;base64,' . base64_encode( $svg ), 2 );
+        add_menu_page( 'WeScaleUp&#174; Plugin', 'WeScaleUp<sup style="font-size:8px;">&#174;</sup>', 'manage_options', 'wescaleup-manager', [ $this, 'render_page' ], 'data:image/svg+xml;base64,' . base64_encode( $svg ), 2 );
         add_action( 'admin_head', function () { echo '<style>#toplevel_page_wescaleup-manager .wp-menu-name sup{line-height:0;}</style>'; } );
 
         // Uitklapmenu onder WeScaleUp® — één item per tabblad
         foreach ( self::submenu_items() as $slug => $label ) {
             if ( $slug === 'wescaleup-manager' ) {
                 // Eerste item: zelfde slug als het hoofdmenu, zodat WordPress geen dubbel "WeScaleUp®" item toont
-                add_submenu_page( 'wescaleup-manager', 'WeScaleUp&#174; Manager', $label, 'manage_options', $slug, [ $this, 'render_page' ] );
+                add_submenu_page( 'wescaleup-manager', 'WeScaleUp&#174; Plugin', $label, 'manage_options', $slug, [ $this, 'render_page' ] );
             } else {
                 // Overige items linken naar dezelfde pagina met een ander tabblad
-                add_submenu_page( 'wescaleup-manager', 'WeScaleUp&#174; Manager', $label, 'manage_options', $slug );
+                add_submenu_page( 'wescaleup-manager', 'WeScaleUp&#174; Plugin', $label, 'manage_options', $slug );
             }
         }
     }
@@ -226,7 +226,7 @@ class WSU_Settings {
             <div class="wsu-header">
                 <?php echo $svg_logo; ?>
                 <div>
-                    <h1>WeScaleUp&#174; Manager</h1>
+                    <h1>WeScaleUp&#174; Plugin</h1>
                     <span class="wsu-version">v<?php echo esc_html( WSU_VERSION ); ?></span>
                 </div>
             </div>
