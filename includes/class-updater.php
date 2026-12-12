@@ -66,7 +66,7 @@ class WSU_Updater {
             : 'Zie <a href="' . esc_url( $release->html_url ) . '" target="_blank">GitHub</a> voor de changelog.';
 
         return (object) [
-            'name'          => 'WeScaleUp Manager',
+            'name'          => 'WeScaleUp® Plugin',
             'slug'          => dirname( $this->plugin_slug ),
             'version'       => $latest_version,
             'author'        => '<a href="https://wescaleup.nl">WeScaleUp</a>',
@@ -113,7 +113,7 @@ class WSU_Updater {
             'timeout' => 10,
             'headers' => [
                 'Accept'     => 'application/vnd.github+json',
-                'User-Agent' => 'WeScaleUp-Manager-Updater/' . WSU_VERSION,
+                'User-Agent' => 'WeScaleUp-Plugin-Updater/' . WSU_VERSION,
             ],
         ] );
 

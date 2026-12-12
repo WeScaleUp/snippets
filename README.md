@@ -1,4 +1,4 @@
-# WeScaleUp Manager
+# WeScaleUp® Plugin
 
 WordPress plugin die alle WeScaleUp standaardfunctionaliteit beheert voor klantwebsites.
 
